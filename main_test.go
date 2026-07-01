@@ -14,7 +14,7 @@ import (
 )
 
 func TestParseOptions(t *testing.T) {
-	opts, err := parseOptions([]string{"-ns", "apps", "-f", "--since=90s", "--tail=20", "-l", "app=api", "--include", "api-.*/main"}, &bytes.Buffer{})
+	opts, err := parseOptions([]string{"-n", "apps", "-f", "--since=90s", "--tail=20", "-l", "app=api", "--include", "api-.*/main"}, &bytes.Buffer{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +27,7 @@ func TestParseOptions(t *testing.T) {
 }
 
 func TestParseOptionsNodeFlag(t *testing.T) {
-	opts, err := parseOptions([]string{"-n", "ubuntu1", "-t", "100"}, &bytes.Buffer{})
+	opts, err := parseOptions([]string{"-node", "ubuntu1", "-t", "100"}, &bytes.Buffer{})
 	if err != nil {
 		t.Fatal(err)
 	}

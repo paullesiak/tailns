@@ -71,9 +71,8 @@ func parseOptions(args []string, errOut io.Writer) (options, error) {
 	var since, include, exclude string
 	fs := flag.NewFlagSet("tailns", flag.ContinueOnError)
 	fs.SetOutput(errOut)
-	fs.StringVar(&opts.namespace, "ns", "", "namespace")
+	fs.StringVar(&opts.namespace, "n", "", "namespace")
 	fs.StringVar(&opts.namespace, "namespace", "", "namespace")
-	fs.StringVar(&opts.node, "n", "", "node name (stream all pods scheduled on this node)")
 	fs.StringVar(&opts.node, "node", "", "node name (stream all pods scheduled on this node)")
 	fs.BoolVar(&opts.follow, "f", false, "follow log output")
 	fs.BoolVar(&opts.follow, "follow", false, "follow log output")
@@ -92,7 +91,7 @@ func parseOptions(args []string, errOut io.Writer) (options, error) {
 	fs.StringVar(&include, "include", "", "regex matched against pod/container")
 	fs.StringVar(&exclude, "exclude", "", "regex matched against pod/container")
 	fs.Usage = func() {
-		_, _ = fmt.Fprintln(fs.Output(), "usage: tailns (-ns namespace | -n node) [-f] [--since=1h] [--selector app=api]")
+		_, _ = fmt.Fprintln(fs.Output(), "usage: tailns (-n namespace | -node node) [-f] [--since=1h] [--selector app=api]")
 		fs.PrintDefaults()
 	}
 
