@@ -9,7 +9,6 @@ import (
 	"time"
 
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 )
 
@@ -45,7 +44,7 @@ func TestParseOptionsRequiresNamespaceOrNode(t *testing.T) {
 
 func TestLogTargets(t *testing.T) {
 	pod := &corev1.Pod{
-		ObjectMeta: metav1.ObjectMeta{Name: "api-0"},
+		Name: "api-0",
 		Spec: corev1.PodSpec{
 			InitContainers: []corev1.Container{{Name: "init"}},
 			Containers:     []corev1.Container{{Name: "main"}, {Name: "sidecar"}},
@@ -204,8 +203,8 @@ func TestTargetDescription(t *testing.T) {
 
 func runningPod(name, container string, restart int32) *corev1.Pod {
 	return &corev1.Pod{
-		ObjectMeta: metav1.ObjectMeta{Name: name, UID: types.UID("uid-" + name)},
-		Spec:       corev1.PodSpec{Containers: []corev1.Container{{Name: container}}},
+		Name: name, UID: types.UID("uid-" + name),
+		Spec: corev1.PodSpec{Containers: []corev1.Container{{Name: container}}},
 		Status: corev1.PodStatus{ContainerStatuses: []corev1.ContainerStatus{{
 			Name:         container,
 			RestartCount: restart,
